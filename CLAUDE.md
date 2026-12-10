@@ -1,7 +1,5 @@
 # bennyp-skills (this repo)
 
-> **Temporary:** read `AGENT-HANDOFF.md` first. It holds this project's history, decisions and open tasks. Delete this line together with that file once its open tasks are done.
-
 A Claude Code plugin that is also its own marketplace. README.md explains what it does and how to install it.
 
 - `hooks/session-start.sh` prints `instructions/global.md` into every session. In Lens Studio projects it also prints `instructions/lens-studio.md` and a few computed lines. Every line costs context in every session, so keep the instructions short. Total output must stay well under 10,000 characters, or Claude Code cuts it down to a preview.

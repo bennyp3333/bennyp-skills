@@ -15,10 +15,14 @@ set -- "$dir"/*.esproj
 echo
 cat "$root/instructions/lens-studio.md" 2>/dev/null
 
-# Offline scene parser, with an interpreter that actually runs (skips the
-# Windows Store "python3" stub).
+# Offline scene parser, with an interpreter that actually runs. Skips the
+# Windows Store "python3" stub, and the macOS /usr/bin/python3 stub, which pops
+# an install dialog when the Command Line Tools are missing.
 py=""
 for candidate in python3 python py; do
+  if [ "$candidate" = python3 ] && [ "$(uname -s)" = Darwin ] && [ "$(command -v python3)" = /usr/bin/python3 ] && ! xcode-select -p >/dev/null 2>&1; then
+    continue
+  fi
   if command -v "$candidate" >/dev/null 2>&1 && "$candidate" --version >/dev/null 2>&1; then
     py="$candidate"
     break

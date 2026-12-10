@@ -32,8 +32,14 @@ Commit `docs/agents/` with the project. Teammates' agents will find it even if t
 Requirements:
 
 - Claude Code (CLI or the VS Code extension).
-- Windows: **Git Bash**. Claude Code uses it to run the hook, and it's normally already installed alongside Claude Code.
-- Python 3, for the offline scene parser (optional).
+- Windows: **Git Bash**. Claude Code uses it to run the hook, and it's normally already installed alongside Claude Code. On a Mac, the hook runs in the built-in `sh`, so there's nothing extra to install.
+- Python 3, for the offline scene parser (optional). On a Mac, `python3` comes with Xcode's Command Line Tools (`xcode-select --install`), Homebrew or python.org.
+
+The steps below use the `claude` command. If you only have the VS Code extension, which doesn't offer `/plugin`, use the copy of the CLI that the extension ships with. Run this once in each new terminal (Git Bash on Windows, Terminal on a Mac), and the `claude` commands in this README work as written:
+
+```sh
+claude() { "$(ls -td ~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude* | head -n 1)" "$@"; }
+```
 
 ### From GitHub (teammates, or any machine)
 
@@ -51,8 +57,6 @@ claude plugin marketplace add "D:/Nextcloud/Projects/Reference/bennyp-skills"   
 claude plugin install bennyp-skills@bennyp-skills --scope user
 ```
 
-No `claude` command in your terminal? If you only use the VS Code extension, run the same steps inside a session instead: `/plugin marketplace add <repo or path>`, then `/plugin install bennyp-skills@bennyp-skills`. The `/plugin` menu also has a **Marketplaces** tab for this.
-
 ### Point it at your lens-studio-core clone (optional)
 
 In projects that import `Core.lspkg`, Claude is told to read `CORE_AI_REFERENCE.md`:
@@ -62,12 +66,15 @@ In projects that import `Core.lspkg`, Claude is told to read `CORE_AI_REFERENCE.
 
 To set the clone's path, do either of these:
 
-- Run `/plugin configure bennyp-skills@bennyp-skills` and set **lens-studio-core folder**.
 - Pass it at install time: `claude plugin install bennyp-skills@bennyp-skills --scope user --config lens_studio_core=D:/path/to/lens-studio-core`
+- Set or change it later, from Git Bash or a Mac terminal (piping from Windows PowerShell 5.1 fails):
+  `echo '{"lens_studio_core":"D:/path/to/lens-studio-core"}' | claude plugin configure bennyp-skills@bennyp-skills --values-stdin`
+
+`claude plugin configure bennyp-skills@bennyp-skills` on its own shows whether it's set.
 
 ### Check it worked
 
-Start a new session in a lens project folder and run `/context`. You should see the "Project overview (bennyp-skills)" text, and `overview` should appear in the `/` menu. `/plugin` lists any load errors.
+Start a new session in a lens project folder and run `/context`. You should see the "Project overview (bennyp-skills)" text, and `overview` should appear in the `/` menu. `claude plugin list` should show `bennyp-skills@bennyp-skills` as enabled.
 
 ## Use
 
@@ -76,13 +83,13 @@ Start a new session in a lens project folder and run `/context`. You should see 
 - **After a while, or after big changes:** run `/overview` again. It refreshes instead of rebuilding.
 - **Offline scene parser** (also handy on its own):
   ```sh
-  python skills/overview/scene_tree.py "<Lens project folder>" [--inputs]
+  python3 skills/overview/scene_tree.py "<Lens project folder>" [--inputs]
   ```
-  It prints the scene and prefab hierarchy with scripts resolved to files. `--inputs` adds what each script input is wired to.
+  It prints the scene and prefab hierarchy with scripts resolved to files. `--inputs` adds what each script input is wired to. On Windows, use `python` or `py` if `python3` isn't found.
 
 ## Update
 
-- **GitHub install:** run `claude plugin marketplace update bennyp-skills`, then update the plugin from `/plugin`.
+- **GitHub install:** run `claude plugin marketplace update bennyp-skills`, then `claude plugin update bennyp-skills@bennyp-skills`, and start a new session.
 - **Local clone:** just pull or edit; there's nothing to update.
 
 ## Develop
