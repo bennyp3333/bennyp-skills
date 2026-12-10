@@ -1,0 +1,104 @@
+# claude-skills
+
+A Claude Code plugin that gives every project a persistent **overview**, so new chats start from a map instead of re-exploring the codebase. It also adds Lens Studio helpers.
+
+The repo is `claude-skills`, but the plugin and marketplace are named **`bennyp-skills`**, because Claude Code reserves plugin names that start with `claude-`.
+
+## Why
+
+Agents understand a project well after exploring it: the scripts, the scene hierarchy and how things connect. But that exploration is expensive, it repeats in every new chat, and each chat ends up with its own slightly different picture. Chat history and built-in memory don't survive coming back to a project weeks later.
+
+This plugin writes that understanding to disk once, inside the project, and has every session read it first.
+
+## How it works
+
+| Piece | What it does |
+|---|---|
+| **Session instructions** (`hooks/` + `instructions/`) | At the start of every session, tells Claude to read `docs/agents/OVERVIEW.md` if it exists, to keep it current, and to log structural changes in `docs/agents/CHANGELOG.md`. |
+| **`overview` skill** (`skills/overview/`) | **Build:** explores the project once, asks you a few questions, and writes `OVERVIEW.md` + `CHANGELOG.md`. **Refresh:** checks an existing overview against the project and fixes what's stale. Run it with `/overview` (or `/bennyp-skills:overview`); Claude may also start it on its own when a project needs one. |
+| **Lens Studio extras** (only in folders with a `*.esproj`) | Tells Claude to read the scene through the Lens Studio MCP, with an offline fallback (`scene_tree.py`) for when the MCP is flaky or Lens Studio is closed. If the project imports `Core.lspkg`, it points Claude at lens-studio-core's `CORE_AI_REFERENCE.md` automatically. |
+
+Per project, you end up with:
+
+```
+<Lens project folder>/          # the folder with the .esproj
+└── docs/agents/
+    ├── OVERVIEW.md             # the map: what it does, scene tree, scripts + wiring, flow, gotchas
+    └── CHANGELOG.md            # - 2026-12-10: Added ScoreManager.js on Game/Score
+```
+
+Commit `docs/agents/` with the project. Teammates' agents will find it even if they don't use this plugin.
+
+## Install
+
+Requirements:
+
+- Claude Code (CLI or the VS Code extension).
+- Windows: **Git Bash**. Claude Code uses it to run the hook, and it's normally already installed alongside Claude Code.
+- Python 3, for the offline scene parser (optional).
+
+### From GitHub (teammates, or any machine)
+
+```sh
+claude plugin marketplace add bennyp3333/claude-skills
+claude plugin install bennyp-skills@bennyp-skills --scope user
+```
+
+### From a local clone (if you edit the plugin)
+
+A local marketplace is loaded straight from disk. Your edits take effect in the next session, or after `/reload-plugins`, with no reinstall.
+
+```sh
+claude plugin marketplace add "D:/Nextcloud/Projects/Reference/claude-skills"   # your path to the clone
+claude plugin install bennyp-skills@bennyp-skills --scope user
+```
+
+No `claude` command in your terminal? If you only use the VS Code extension, run the same steps inside a session instead: `/plugin marketplace add <repo or path>`, then `/plugin install bennyp-skills@bennyp-skills`. The `/plugin` menu also has a **Marketplaces** tab for this.
+
+### Point it at your lens-studio-core clone (optional)
+
+In projects that import `Core.lspkg`, Claude is told to read `CORE_AI_REFERENCE.md`:
+
+- **With a local clone of [lens-studio-core](https://github.com/bennyp3333/lens-studio-core):** Claude reads the clone's copy and can open its sources.
+- **Without one:** Claude downloads the copy on GitHub.
+
+To set the clone's path, do either of these:
+
+- Run `/plugin configure bennyp-skills@bennyp-skills` and set **lens-studio-core folder**.
+- Pass it at install time: `claude plugin install bennyp-skills@bennyp-skills --scope user --config lens_studio_core=D:/path/to/lens-studio-core`
+
+### Check it worked
+
+Start a new session in a lens project folder and run `/context`. You should see the "Project overview (bennyp-skills)" text, and `overview` should appear in the `/` menu. `/plugin` lists any load errors.
+
+## Use
+
+- **First time in a project:** run `/overview` (or `/bennyp-skills:overview`). Answer its questions (purpose, client, user flow), then commit `docs/agents/`.
+- **Day to day:** just work. Claude reads the overview first, opens only the files the task needs, and updates the overview and changelog when it changes the project's structure.
+- **After a while, or after big changes:** run `/overview` again. It refreshes instead of rebuilding.
+- **Offline scene parser** (also handy on its own):
+  ```sh
+  python skills/overview/scene_tree.py "<Lens project folder>" [--inputs]
+  ```
+  It prints the scene and prefab hierarchy with scripts resolved to files. `--inputs` adds what each script input is wired to.
+
+## Update
+
+- **GitHub install:** run `claude plugin marketplace update bennyp-skills`, then update the plugin from `/plugin`.
+- **Local clone:** just pull or edit; there's nothing to update.
+
+## Develop
+
+```
+.claude-plugin/        plugin.json (manifest + the lens_studio_core option), marketplace.json
+hooks/                 hooks.json + session-start.sh (prints the instructions each session)
+instructions/          global.md (every project), lens-studio.md (Lens Studio projects only)
+skills/overview/       SKILL.md, OVERVIEW-TEMPLATE.md, LENS-STUDIO.md, scene-dump.ts, scene_tree.py
+```
+
+- After changes, run `claude plugin validate .` and `/reload-plugins`. To test the hook by hand:
+  `CLAUDE_PLUGIN_ROOT=. CLAUDE_PROJECT_DIR="<lens project folder>" sh hooks/session-start.sh`
+- Keep `instructions/` short. It's loaded into every session, and the hook's output must stay under 10,000 characters.
+- Add new skills as `skills/<name>/SKILL.md`. Don't reuse names from [Matt Pocock's skills](https://github.com/mattpocock/skills) (`handoff`, `grill-me`, `grill-with-docs`, …), which work well alongside this plugin:
+  `claude plugin install mattpocock-skills@claude-plugins-official`
+- Want your own version? Fork it, change `instructions/` and the skill to fit how you work, and install your fork the same way.

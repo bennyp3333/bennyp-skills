@@ -1,0 +1,17 @@
+{
+  "name": "bennyp-skills",
+  "owner": {
+    "name": "Bennyp3333",
+    "url": "https://benjamin-p.dev"
+  },
+  "metadata": {
+    "description": "Claude Code workflow for Lens Studio (and other) projects: persistent per-project overviews and Lens Studio helpers."
+  },
+  "plugins": [
+    {
+      "name": "bennyp-skills",
+      "source": "./",
+      "description": "Persistent project overviews (docs/agents/OVERVIEW.md) plus Lens Studio helpers."
+    }
+  ]
+}

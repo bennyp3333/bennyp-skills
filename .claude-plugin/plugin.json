@@ -1,0 +1,17 @@
+{
+  "name": "bennyp-skills",
+  "description": "Persistent project overviews (docs/agents/OVERVIEW.md) so new Claude sessions start from a map instead of re-exploring, plus Lens Studio helpers (scene parser, lens-studio-core reference).",
+  "author": {
+    "name": "Bennyp3333",
+    "url": "https://benjamin-p.dev"
+  },
+  "repository": "https://github.com/bennyp3333/claude-skills",
+  "userConfig": {
+    "lens_studio_core": {
+      "type": "directory",
+      "title": "lens-studio-core folder (optional)",
+      "description": "Local clone of github.com/bennyp3333/lens-studio-core. In projects that import Core.lspkg, agents are pointed at its CORE_AI_REFERENCE.md. Leave empty to use the copy on GitHub.",
+      "required": false
+    }
+  }
+}
