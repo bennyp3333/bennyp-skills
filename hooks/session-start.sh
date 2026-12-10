@@ -1,5 +1,5 @@
 #!/bin/sh
-# SessionStart hook: prints the claude-skills instructions into every session.
+# SessionStart hook: prints the bennyp-skills instructions into every session.
 # Plain stdout becomes session context. Keep total output well under 10,000
 # characters, stay POSIX sh (Mac sh, Git Bash on Windows), and always exit 0.
 

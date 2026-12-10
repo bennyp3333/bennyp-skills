@@ -1,8 +1,6 @@
-# claude-skills
+# bennyp-skills
 
 A Claude Code plugin that gives every project a persistent **overview**, so new chats start from a map instead of re-exploring the codebase. It also adds Lens Studio helpers.
-
-The repo is `claude-skills`, but the plugin and marketplace are named **`bennyp-skills`**, because Claude Code reserves plugin names that start with `claude-`.
 
 ## Why
 
@@ -40,7 +38,7 @@ Requirements:
 ### From GitHub (teammates, or any machine)
 
 ```sh
-claude plugin marketplace add bennyp3333/claude-skills
+claude plugin marketplace add bennyp3333/bennyp-skills
 claude plugin install bennyp-skills@bennyp-skills --scope user
 ```
 
@@ -49,7 +47,7 @@ claude plugin install bennyp-skills@bennyp-skills --scope user
 A local marketplace is loaded straight from disk. Your edits take effect in the next session, or after `/reload-plugins`, with no reinstall.
 
 ```sh
-claude plugin marketplace add "D:/Nextcloud/Projects/Reference/claude-skills"   # your path to the clone
+claude plugin marketplace add "D:/Nextcloud/Projects/Reference/bennyp-skills"   # your path to the clone
 claude plugin install bennyp-skills@bennyp-skills --scope user
 ```
 

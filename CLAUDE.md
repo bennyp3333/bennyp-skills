@@ -1,4 +1,4 @@
-# claude-skills (this repo)
+# bennyp-skills (this repo)
 
 > **Temporary:** read `AGENT-HANDOFF.md` first. It holds this project's history, decisions and open tasks. Delete this line together with that file once its open tasks are done.
 
