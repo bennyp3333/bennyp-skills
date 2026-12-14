@@ -79,7 +79,7 @@ Start a new session in a lens project folder and run `/context`. You should see 
 ## Use
 
 - **First time in a project:** run `/overview` (or `/bennyp-skills:overview`). Answer its questions (purpose, client, user flow), then commit `docs/agents/`.
-- **Day to day:** just work. Claude reads the overview first, opens only the files the task needs, and updates the overview and changelog when it changes the project's structure.
+- **Day to day:** just work. Claude reads the overview first, opens only the files the task needs, and updates the overview and changelog when it changes the project's structure. The overview stays a map under 25 KB, because every session reads it: Claude edits the lines a task changed instead of appending notes.
 - **After a while, or after big changes:** run `/overview` again. It refreshes instead of rebuilding.
 - **Offline scene parser** (also handy on its own):
   ```sh

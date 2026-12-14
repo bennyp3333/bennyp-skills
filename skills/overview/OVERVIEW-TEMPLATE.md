@@ -1,7 +1,7 @@
 # <Project name>: Overview
 Last verified: YYYY-MM-DD
 
-<!-- Map for agents, not documentation: ~100–200 lines. Paths are relative to this project's root.
+<!-- Map for agents, not documentation: ~100–200 lines, never over 25 KB. No feature write-ups or progress notes. Paths are relative to this project's root.
      Sections marked (lens) are for Lens Studio projects; drop or adapt them elsewhere.
      Delete these comments when filling in. -->
 

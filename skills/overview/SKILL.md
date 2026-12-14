@@ -40,12 +40,20 @@ If you started this skill on your own rather than from `/overview`, first tell t
 1. Read `OVERVIEW.md`.
 2. Take a cheap inventory of the project as it is now: the list of source/script files and, for Lens Studio, the hierarchy (MCP dump or offline parser). Don't re-read every file.
 3. Diff the inventory against what the overview claims: files or scripts added, removed or moved; hierarchy changes; inputs rewired; flow changes. Open individual files only where the diff shows a change.
-4. Fix what's stale and set `Last verified:` to today. Append one changelog line summarizing the changes, or `- YYYY-MM-DD: Verified, no changes`.
-5. Tell the user in a few lines what was out of date.
+4. Fix what's stale and set `Last verified:` to today.
+5. **If the overview is over 25 KB, condense it:**
+   - Structure gets one line per file.
+   - Each gotcha gets a line or two.
+   - Feature write-ups and progress notes go.
+   - If what's cut holds anything the code, tests and tickets don't, first move it as it is to `docs/agents/OVERVIEW-ARCHIVE.md`. That file is frozen, never added to, and not read at session start. Point to it in one line.
+6. Append one changelog line summarizing the changes, or `- YYYY-MM-DD: Verified, no changes`.
+7. Tell the user in a few lines what was out of date.
 
 ## Writing rules
 
-- **A map, not documentation.** Aim for 100–200 lines.
+- **A map, not documentation.** Aim for 100–200 lines, and never go over 25 KB (about 6,000 tokens). Every session reads the whole overview, so each line costs context in every task.
+- **No feature write-ups and no progress.** Don't describe how a feature behaves step by step, and don't keep a status or "done" list. Behaviour lives in the code, tests and tickets, and history in git and the changelog.
+- **Keep it current by editing, not appending.** A task changes the lines it made stale: a new file gets one line, and a real surprise gets one gotcha.
 - **Summarize, don't paste code.** Use project-relative paths so the next agent can jump straight to a file.
 - **What and where, not line by line.** Name the key inputs, events and APIs, not every one.
 - **Don't duplicate existing docs** (Lens Studio's `AGENTS.md`, `CORE_AI_REFERENCE.md`, READMEs); link to them instead.
